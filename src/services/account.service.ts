@@ -138,6 +138,7 @@ export class Services {
 
             await this.tokenQuery.deleteAccessTokenByUserId(userId!, t);
             const accessToken = this.jwt.generateAccessToken(userId!, username, role!);
+            await this.tokenQuery.createAccessToken({ userId: userId!, token: accessToken, expiresAt: this.accessTokenExpiration }, t);
 
             return { status: 200, message: "The token refreshed successfully!", Access_Token: accessToken };
 

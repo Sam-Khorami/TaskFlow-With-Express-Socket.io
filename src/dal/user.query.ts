@@ -30,4 +30,22 @@ export class UserQuery {
 
     }
 
+    public updateUserByUsername = async (previousUsername: string, newUsername: string, transaction: Transaction) => {
+
+        return await User.update({ username: newUsername }, { where: { username: previousUsername }, transaction });
+
+    }
+
+    public updatePasswordByUsername = async (username: string, newPassword: string) => {
+
+        return await User.update({ password: newPassword }, { where: { username } });
+
+    }
+
+    public deleteUserByUsername = async (username: string, transaction: Transaction) => {
+
+        return await User.destroy({ where: { username }, transaction });
+
+    }
+
 }
