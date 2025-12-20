@@ -26,3 +26,19 @@ export interface deleteTokens {
     accessToken: string,
     refreshToken: string
 };
+
+export interface createProject {
+    name: string,
+    ownerId: number,
+    description: string
+};
+
+export interface createMembership {
+    projectId: number,
+    projectName: string,
+    ownerId?: number,
+    ownerName: string,
+    memberId?: number,
+    memberName: string,
+    memberRole: "owner" | "member"
+};

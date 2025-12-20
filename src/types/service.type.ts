@@ -1,3 +1,5 @@
+import { Request } from 'express';
+
 export interface SignUpService {
     username: string,
     password: string
@@ -23,4 +25,10 @@ export interface UpdateProfilePasswordService {
 export interface DeleteUserService {
     username: string,
     password: string
+};
+
+export interface CreateProjectService {
+    name: string,
+    description: string,
+    request: Request
 };

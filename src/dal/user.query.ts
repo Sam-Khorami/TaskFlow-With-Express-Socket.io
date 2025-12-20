@@ -25,8 +25,8 @@ export class UserQuery {
 
     public createUser = async (params: createUserQuery, transaction: Transaction) => {
 
-        const { username, password, role, memberShip } = params;
-        return await User.create({ username, password, role, memberShip }, { transaction });
+        const { username, password, role } = params;
+        return await User.create({ username, password, role }, { transaction });
 
     }
 

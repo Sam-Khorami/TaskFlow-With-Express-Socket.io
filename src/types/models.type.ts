@@ -2,8 +2,7 @@ export interface UserModel {
     id?: number,
     username: string,
     password: string,
-    role?: "user" | "admin",
-    memberShip?: "owner" | "member" | "none"
+    role?: "user" | "admin"
 };
 
 export interface AccessTokenModel {
@@ -20,4 +19,22 @@ export interface RefreshTokenModel {
     userId?: number,
     expiresAt: Date,
     isRevoked: boolean
+};
+
+export interface ProjectModel {
+    id?: number,
+    ownerId: number,
+    name: string,
+    description: string
+};
+
+export interface MemberShipModel {
+    id?: number,
+    projectId?: number,
+    projectName: string,
+    ownerId?: number,
+    ownerName: string,
+    memberId?: number,
+    memberName: string,
+    memberRole: "owner" | "member"
 };

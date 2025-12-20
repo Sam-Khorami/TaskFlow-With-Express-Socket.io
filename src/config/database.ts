@@ -1,5 +1,5 @@
 import { Sequelize } from 'sequelize';
-import { User, AccessToken, RefreshToken } from '../models/index.model';
+import { User, AccessToken, RefreshToken, Project, MemberShip } from '../models/index.model';
 import dotenv from 'dotenv';
 dotenv.config();
 
@@ -27,10 +27,14 @@ export class Database {
         User.initialize(this.sequelize);
         AccessToken.initialize(this.sequelize);
         RefreshToken.initialize(this.sequelize);
+        Project.initialize(this.sequelize);
+        MemberShip.initialize(this.sequelize);
 
-        User.associate({AccessToken, RefreshToken});
+        User.associate({AccessToken, RefreshToken, Project, MemberShip });
         AccessToken.associate({User});
         RefreshToken.associate({User});
+        Project.associate({User, MemberShip});
+        MemberShip.associate({User, Project});
 
     }
 
@@ -53,4 +57,4 @@ export class Database {
 
 
 export const database = new Database();
-export { User, AccessToken, RefreshToken };
+export { User, AccessToken, RefreshToken, Project, MemberShip };

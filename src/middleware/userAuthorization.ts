@@ -3,7 +3,7 @@ import { Jwt } from '../utils/index';
 import { Request, Response, NextFunction } from 'express';
 import { TokenQuery } from '../dal/index.query';
 
-export class Authorization {
+export class UserAuthorization {
 
     private jwt: Jwt
     private tokenQuery: TokenQuery;

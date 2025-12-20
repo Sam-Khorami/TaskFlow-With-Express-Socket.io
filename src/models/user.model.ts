@@ -2,7 +2,7 @@ import { DataTypes, Sequelize, Model, Optional } from 'sequelize';
 import { UserModel } from '../types/index.type';
 
 
-interface UserModelCreation extends Optional<UserModel, "id" | "memberShip" | "role"> {};
+interface UserModelCreation extends Optional<UserModel, "id" | "role"> {};
 
 
 export class User extends Model<UserModel, UserModelCreation> implements UserModel {
@@ -11,7 +11,6 @@ export class User extends Model<UserModel, UserModelCreation> implements UserMod
     public username!: string;
     public password!: string;
     public role!: "user" | "admin";
-    public memberShip!: "owner" | "member" | "none";
     
     public static initialize = (sequelize: Sequelize) => {
 
@@ -47,14 +46,6 @@ export class User extends Model<UserModel, UserModelCreation> implements UserMod
                 allowNull: false,
                 defaultValue: "user"                
 
-            },
-
-            memberShip: {
-
-                type: DataTypes.STRING,
-                allowNull: false,
-                defaultValue: "none"
-
             }
 
         }, {sequelize, timestamps: true, tableName: "user", freezeTableName: true});
@@ -65,6 +56,9 @@ export class User extends Model<UserModel, UserModelCreation> implements UserMod
 
         User.hasMany(models.AccessToken, { foreignKey: "userId", onDelete: "CASCADE" });
         User.hasMany(models.RefreshToken, { foreignKey: "userId", onDelete: "CASCADE" });
+        User.hasMany(models.MemberShip, { foreignKey: "ownerId", onDelete: "CASCADE" });
+        User.hasMany(models.MemberShip, { foreignKey: "memberId", onDelete: "CASCADE" });
+        User.hasMany(models.Project, { foreignKey: "ownerId", onDelete: "CASCADE" });
 
     }
 
