@@ -55,6 +55,7 @@ export class Project extends Model<ProjectModel, ProjectModelCreation> implement
 
         Project.belongsTo(models.User, { foreignKey: "ownerId", onDelete: "CASCADE" });
         Project.hasMany(models.MemberShip, { foreignKey: "projectId", onDelete: "CASCADE" });
+        Project.hasMany(models.Invite, { foreignKey: "projectId", onDelete: "CASCADE" });
 
     }
 

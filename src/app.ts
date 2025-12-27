@@ -1,4 +1,4 @@
 import { Server } from './server/server';
 
-const server = new Server();
+const server = Server.getInstance();
 server.startServer();

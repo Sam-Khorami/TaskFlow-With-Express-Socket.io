@@ -4,13 +4,21 @@ dotenv.config();
 
 export class Jwt {
 
+    private static instance: Jwt;
     private accessTokenSecretKey: string;
     private refreshTokenSecretKey: string;
 
-    constructor() {
+    private constructor() {
 
         this.accessTokenSecretKey = process.env.ACCESS_SECRET_KEY!;
         this.refreshTokenSecretKey = process.env.REFRESH_SECRET_KEY!;
+
+    }
+
+    public static getInstance = () => {
+
+        if (!Jwt.instance) Jwt.instance = new Jwt();
+        return Jwt.instance;
 
     }
 

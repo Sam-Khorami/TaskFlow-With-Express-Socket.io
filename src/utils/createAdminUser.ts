@@ -26,7 +26,7 @@ export class AdminUser {
             if (checkDB) return console.log("The admin user exists!");
 
             const hashedPassword = await bcrypt.hash(this.adminPassword, 12);
-            await User.create({ username: this.adminUsername, password: hashedPassword });
+            await User.create({ username: this.adminUsername, password: hashedPassword, role: "admin" });
             return console.log("The admin user created successfully!");
 
         }

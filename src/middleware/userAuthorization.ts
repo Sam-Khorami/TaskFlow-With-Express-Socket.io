@@ -10,8 +10,8 @@ export class UserAuthorization {
 
     constructor () {
 
-        this.jwt = new Jwt();
-        this.tokenQuery = new TokenQuery();
+        this.jwt = Jwt.getInstance();
+        this.tokenQuery = TokenQuery.getInstance();
 
     }
 

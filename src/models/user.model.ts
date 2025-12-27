@@ -56,9 +56,11 @@ export class User extends Model<UserModel, UserModelCreation> implements UserMod
 
         User.hasMany(models.AccessToken, { foreignKey: "userId", onDelete: "CASCADE" });
         User.hasMany(models.RefreshToken, { foreignKey: "userId", onDelete: "CASCADE" });
-        User.hasMany(models.MemberShip, { foreignKey: "ownerId", onDelete: "CASCADE" });
-        User.hasMany(models.MemberShip, { foreignKey: "memberId", onDelete: "CASCADE" });
+        User.hasMany(models.MemberShip, { foreignKey: "ownerId", onDelete: "CASCADE", as: 'OwnedMemberships' });
+        User.hasMany(models.MemberShip, { foreignKey: "memberId", onDelete: "CASCADE", as: 'MemberMemberships' });
         User.hasMany(models.Project, { foreignKey: "ownerId", onDelete: "CASCADE" });
+        User.hasMany(models.Invite, { foreignKey: "senderId", onDelete: "CASCADE" });
+        User.hasMany(models.Invite, { foreignKey: "receiverId", onDelete: "CASCADE" });
 
     }
 

@@ -11,9 +11,9 @@ export class Services {
 
     constructor() {
 
-        this.database = new Database();
-        this.projectQuery = new ProjectQuery();
-        this.memberQuery = new MemberShipQuery();
+        this.database = Database.getInstance();
+        this.projectQuery = ProjectQuery.getInstance();
+        this.memberQuery = MemberShipQuery.getInstance();
 
     }
 

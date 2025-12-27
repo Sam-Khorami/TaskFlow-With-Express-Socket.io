@@ -5,6 +5,15 @@ import { createProject } from '../types/index.type';
 
 export class ProjectQuery {
 
+    private static instance: ProjectQuery;
+
+    public static getInstance = () => {
+
+        if (!ProjectQuery.instance) ProjectQuery.instance = new ProjectQuery();
+        return ProjectQuery.instance;
+
+    }
+
     public findProjectByName = async (name: string) => {
 
         return await Project.findOne({ where: { name } });

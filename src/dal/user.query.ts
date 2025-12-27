@@ -4,6 +4,15 @@ import { createUserByDefaultQuery, createUserQuery } from '../types/index.type';
 
 export class UserQuery {
 
+    private static instance: UserQuery;
+
+    public static getInstance = () => {
+
+        if (!UserQuery.instance) UserQuery.instance = new UserQuery();
+        return UserQuery.instance;
+
+    }
+
     public findUserById = async (id: number) => {
 
         return await User.findByPk(id);

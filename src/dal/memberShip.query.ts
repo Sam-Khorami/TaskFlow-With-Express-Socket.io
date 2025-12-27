@@ -5,6 +5,15 @@ import { createMembership } from '../types/index.type';
 
 export class MemberShipQuery {
 
+    private static instance: MemberShipQuery | undefined;
+
+    public static getInstance = () => {
+
+        if (!MemberShipQuery.instance) MemberShipQuery.instance = new MemberShipQuery();
+        return MemberShipQuery.instance;
+        
+    }
+
     public createMembership = async (params: createMembership, transaction: Transaction) => {
 
         const { memberName, memberRole, ownerName, projectId, projectName, memberId, ownerId } = params;

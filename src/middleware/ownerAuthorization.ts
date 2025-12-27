@@ -12,9 +12,9 @@ export class OwnerAuthorization {
 
     constructor () {
 
-        this.jwt = new Jwt();
-        this.tokenQuery = new TokenQuery();
-        this.projectQuery = new ProjectQuery();
+        this.jwt = Jwt.getInstance();
+        this.tokenQuery = TokenQuery.getInstance();
+        this.projectQuery = ProjectQuery.getInstance();
 
     }
 
@@ -22,7 +22,7 @@ export class OwnerAuthorization {
 
         try {
 
-            const { projectId } = request.params;
+            const { projectId } = request.body;
             const id = parseInt(projectId!);
 
             const authHeader = request.headers.authorization;

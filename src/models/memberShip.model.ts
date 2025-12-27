@@ -84,8 +84,8 @@ export class MemberShip extends Model<MemberShipModel, MemberShipModelCreation> 
 
     public static associate = (models: any) => {
 
-        MemberShip.belongsTo(models.User, { foreignKey: "ownerId", onDelete: "CASCADE" });
-        MemberShip.belongsTo(models.User, { foreignKey: "memberId", onDelete: "CASCADE" });
+        MemberShip.belongsTo(models.User, { foreignKey: "ownerId", onDelete: "CASCADE", as: 'OwnedMemberships' });
+        MemberShip.belongsTo(models.User, { foreignKey: "memberId", onDelete: "CASCADE", as: 'MemberMemberships' });
         MemberShip.belongsTo(models.Project, { foreignKey: "projectId", onDelete: "CASCADE" });
 
     }

@@ -42,3 +42,9 @@ export interface createMembership {
     memberName: string,
     memberRole: "owner" | "member"
 };
+
+export interface createInvite {
+    projectId: number,
+    senderId: number,
+    receiverId: number
+};

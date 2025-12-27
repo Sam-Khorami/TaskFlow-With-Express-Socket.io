@@ -36,5 +36,21 @@ export interface MemberShipModel {
     ownerName: string,
     memberId?: number,
     memberName: string,
-    memberRole: "owner" | "member"
+    memberRole?: "owner" | "member"
+};
+
+export const InviteStatusMap = {
+    accepted: "accepted",
+    rejected: "rejected",
+    pending: "pending",
+} as const;
+
+export type InviteStatus = (typeof InviteStatusMap) [keyof typeof InviteStatusMap];
+
+export interface InviteModel {
+    id?: number,
+    projectId?: number,
+    senderId?: number,
+    receiverId?: number,
+    status?: InviteStatus,
 };

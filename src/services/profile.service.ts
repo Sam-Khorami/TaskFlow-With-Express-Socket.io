@@ -17,10 +17,10 @@ export class Services {
 
     constructor () {
 
-        this.userQuery = new UserQuery();
-        this.tokenQuery = new TokenQuery();
-        this.jwt = new Jwt();
-        this.database = new Database();
+        this.userQuery = UserQuery.getInstance();
+        this.tokenQuery = TokenQuery.getInstance();
+        this.jwt = Jwt.getInstance();
+        this.database = Database.getInstance();
         this.accessTokenExpiration = new Date(Date.now() + 10 * 60 * 1000);
         this.refreshTokenExpiration = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
 

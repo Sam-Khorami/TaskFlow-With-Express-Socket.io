@@ -4,6 +4,15 @@ import { createAccessToken, createRefreshToken, deleteTokens } from '../types/in
 
 export class TokenQuery {
 
+    private static instance: TokenQuery | undefined;
+
+    public static getInstance = () => {
+
+        if (!TokenQuery.instance) TokenQuery.instance = new TokenQuery();
+        return TokenQuery.instance;
+
+    }
+
     public findAccessTokenByToken = async (token: string) => {
 
         return await AccessToken.findOne({ where: { token } });

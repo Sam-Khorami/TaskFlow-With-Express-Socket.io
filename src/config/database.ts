@@ -1,15 +1,14 @@
 import { Sequelize } from 'sequelize';
-import { User, AccessToken, RefreshToken, Project, MemberShip } from '../models/index.model';
+import { User, AccessToken, RefreshToken, Project, MemberShip, Invite } from '../models/index.model';
 import dotenv from 'dotenv';
 dotenv.config();
 
 
 export class Database {
 
-    public sequelize: Sequelize;
-
-    constructor() {
-
+    private static instance: Database | null = null;
+    private constructor() {
+        
         this.sequelize = new Sequelize(process.env.DB_NAME!, process.env.DB_USER!, process.env.DB_PASS!, {
 
             host: process.env.DB_HOST!,
@@ -17,10 +16,23 @@ export class Database {
             logging: console.log
 
         });
+        
         this.initializeModels();
 
     }
 
+    // Static method to get the single instance
+    public static getInstance(): Database {
+
+        if (!Database.instance) {
+            Database.instance = new Database();
+        }
+    
+        return Database.instance;
+    
+    }
+
+    public sequelize: Sequelize;
 
     public initializeModels = () => {
 
@@ -29,12 +41,16 @@ export class Database {
         RefreshToken.initialize(this.sequelize);
         Project.initialize(this.sequelize);
         MemberShip.initialize(this.sequelize);
+        Invite.initialize(this.sequelize);
 
-        User.associate({AccessToken, RefreshToken, Project, MemberShip });
-        AccessToken.associate({User});
-        RefreshToken.associate({User});
-        Project.associate({User, MemberShip});
-        MemberShip.associate({User, Project});
+        const models = {User, AccessToken, RefreshToken, Project, MemberShip, Invite};
+
+        User.associate(models);
+        AccessToken.associate(models);
+        RefreshToken.associate(models);
+        Project.associate(models);
+        MemberShip.associate(models);
+        Invite.associate(models);
 
     }
 
@@ -56,5 +72,5 @@ export class Database {
 }
 
 
-export const database = new Database();
-export { User, AccessToken, RefreshToken, Project, MemberShip };
+export const database = Database.getInstance();
+export { User, AccessToken, RefreshToken, Project, MemberShip, Invite };

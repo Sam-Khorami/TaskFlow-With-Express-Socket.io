@@ -32,3 +32,19 @@ export interface CreateProjectService {
     description: string,
     request: Request
 };
+
+export interface SendInviteService {
+    projectId: number,
+    receiverUsername: string,
+    request: Request
+};
+
+export interface AcceptInviteService {
+    inviteId: number,
+    request: Request
+};
+
+export interface RejectInviteService {
+    inviteId: number,
+    request: Request
+};
