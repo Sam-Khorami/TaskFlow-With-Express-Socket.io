@@ -1,0 +1,54 @@
+services:
+
+  mysql:
+
+    image: mysql:8
+    container_name: mysql
+    restart: always
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p4061539558s"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+    networks:
+      - appnet
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_ROOT_PASSWORD: ${DB_PASS}
+
+
+  backend:
+
+    build: .
+    container_name: backend
+    ports:
+      - "3000:3000"
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    env_file:
+      - .env
+
+    environment:
+      DB_HOST: mysql
+
+    networks:
+      - appnet
+
+
+
+networks:
+  appnet:
+
+volumes:
+  mysql_data:
