@@ -53,3 +53,8 @@ export interface CreateTaskService {
     name: string,
     request: Request
 };
+
+export interface UpdateTaskService {
+    previousName: string,
+    newName: string
+};

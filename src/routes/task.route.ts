@@ -22,6 +22,7 @@ export class TaskRouter {
 
         this.router.post("/create-task", this.taskAuthorization.authorization, this.controller.createTask);
         this.router.delete("/delete-task/:taskId", this.taskAuthorization.authorization, this.controller.deleteTask);
+        this.router.put("/update-task", this.taskAuthorization.authorization, this.controller.updateTask);
 
     }
 

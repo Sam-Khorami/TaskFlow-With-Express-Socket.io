@@ -52,4 +52,24 @@ export class TaskController {
 
     }
 
+    public updateTask = async (request: Request, response: Response) => {
+
+        try {
+
+            const { previousName, newName } = request.body;
+            const result = await this.taskService.updateTaskService({ newName, previousName });
+
+            return response.status(result.status).json({ success: true, message: result.message }).end();
+
+        }
+
+        catch(error: any) {
+
+            console.log(error);
+            return response.status(error.status || 500).json({ success: false, message: error.message }).end();
+
+        }
+
+    }
+
 }

@@ -49,4 +49,10 @@ export class TaskQuery {
 
     }
 
+    public updateTaskByName = async (previousName: string, newName: string, transaction: Transaction) => {
+
+        return await Task.update({ name: newName }, { where: { name: previousName }, transaction });
+
+    }
+
 }
