@@ -48,3 +48,8 @@ export interface RejectInviteService {
     inviteId: number,
     request: Request
 };
+
+export interface CreateTaskService {
+    name: string,
+    request: Request
+};

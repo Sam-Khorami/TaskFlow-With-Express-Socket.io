@@ -5,12 +5,7 @@ import { ProjectModel } from '../types/index.type';
 interface ProjectModelCreation extends Optional <ProjectModel, "id"> {};
 
 
-export class Project extends Model<ProjectModel, ProjectModelCreation> implements ProjectModel {
-
-    public id!: number;
-    public ownerId!: number;
-    public name!: string;
-    public description!: string;
+export class Project extends Model<ProjectModel, ProjectModelCreation> {
 
     public static initialize = (sequelize: Sequelize) => {
 
@@ -56,6 +51,7 @@ export class Project extends Model<ProjectModel, ProjectModelCreation> implement
         Project.belongsTo(models.User, { foreignKey: "ownerId", onDelete: "CASCADE" });
         Project.hasMany(models.MemberShip, { foreignKey: "projectId", onDelete: "CASCADE" });
         Project.hasMany(models.Invite, { foreignKey: "projectId", onDelete: "CASCADE" });
+        Project.hasMany(models.Task, { foreignKey: "projectId", onDelete: "CASCADE" });
 
     }
 

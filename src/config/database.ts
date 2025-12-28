@@ -1,5 +1,5 @@
 import { Sequelize } from 'sequelize';
-import { User, AccessToken, RefreshToken, Project, MemberShip, Invite } from '../models/index.model';
+import { User, AccessToken, RefreshToken, Project, MemberShip, Invite, Task } from '../models/index.model';
 import dotenv from 'dotenv';
 dotenv.config();
 
@@ -21,7 +21,6 @@ export class Database {
 
     }
 
-    // Static method to get the single instance
     public static getInstance(): Database {
 
         if (!Database.instance) {
@@ -42,8 +41,9 @@ export class Database {
         Project.initialize(this.sequelize);
         MemberShip.initialize(this.sequelize);
         Invite.initialize(this.sequelize);
+        Task.initialize(this.sequelize);
 
-        const models = {User, AccessToken, RefreshToken, Project, MemberShip, Invite};
+        const models = {User, AccessToken, RefreshToken, Project, MemberShip, Invite, Task};
 
         User.associate(models);
         AccessToken.associate(models);
@@ -51,6 +51,7 @@ export class Database {
         Project.associate(models);
         MemberShip.associate(models);
         Invite.associate(models);
+        Task.associate(models);
 
     }
 
@@ -73,4 +74,4 @@ export class Database {
 
 
 export const database = Database.getInstance();
-export { User, AccessToken, RefreshToken, Project, MemberShip, Invite };
+export { User, AccessToken, RefreshToken, Project, MemberShip, Invite, Task };

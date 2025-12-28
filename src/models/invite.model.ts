@@ -6,12 +6,6 @@ interface InviteModelCreation extends Optional <InviteModel, "id" | "projectId" 
 
 export class Invite extends Model<InviteModel, InviteModelCreation> {
 
-    // public id!: number;
-    // public projectId!: number;
-    // public senderId!: number;
-    // public receiverId!: number;
-    // public status!: InviteStatus;
-
     public static initialize = (sequelize: Sequelize) => {
 
         Invite.init({

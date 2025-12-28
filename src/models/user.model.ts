@@ -1,16 +1,11 @@
 import { DataTypes, Sequelize, Model, Optional } from 'sequelize';
-import { UserModel } from '../types/index.type';
+import { UserModel, UserRole, UserRoleMap } from '../types/index.type';
 
 
 interface UserModelCreation extends Optional<UserModel, "id" | "role"> {};
 
 
-export class User extends Model<UserModel, UserModelCreation> implements UserModel {
-
-    public id!: number;
-    public username!: string;
-    public password!: string;
-    public role!: "user" | "admin";
+export class User extends Model<UserModel, UserModelCreation> {
     
     public static initialize = (sequelize: Sequelize) => {
 
@@ -42,7 +37,7 @@ export class User extends Model<UserModel, UserModelCreation> implements UserMod
 
             role: {
 
-                type: DataTypes.STRING,
+                type: DataTypes.ENUM(...Object.values(UserRoleMap)),
                 allowNull: false,
                 defaultValue: "user"                
 
@@ -61,6 +56,7 @@ export class User extends Model<UserModel, UserModelCreation> implements UserMod
         User.hasMany(models.Project, { foreignKey: "ownerId", onDelete: "CASCADE" });
         User.hasMany(models.Invite, { foreignKey: "senderId", onDelete: "CASCADE" });
         User.hasMany(models.Invite, { foreignKey: "receiverId", onDelete: "CASCADE" });
+        User.hasMany(models.Task, { foreignKey: "ownerId", onDelete: "CASCADE" });
 
     }
 

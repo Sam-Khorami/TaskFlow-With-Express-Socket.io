@@ -1,4 +1,5 @@
 import express, { Router } from 'express';
+import { TaskRouter } from './task.route';
 import { InviteRoute } from './invite.route';
 import { AccountRoute } from './account.route';
 import { ProfileRoute } from './profile.route';
@@ -11,6 +12,7 @@ export class MainRoute {
     private profileRoute: ProfileRoute;
     private projectRoute: ProjectRoute;
     private inviteRoute: InviteRoute;
+    private taskRouter: TaskRouter;
 
     constructor () {
 
@@ -19,6 +21,7 @@ export class MainRoute {
         this.profileRoute = new ProfileRoute();
         this.projectRoute = new ProjectRoute();
         this.inviteRoute = new InviteRoute();
+        this.taskRouter = new TaskRouter();
         this.initialize();
 
     }
@@ -29,6 +32,7 @@ export class MainRoute {
         this.route.use(this.profileRoute.router);
         this.route.use(this.projectRoute.router);
         this.route.use(this.inviteRoute.router);
+        this.route.use(this.taskRouter.router);
 
     }
 

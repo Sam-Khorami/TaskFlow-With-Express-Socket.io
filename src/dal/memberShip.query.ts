@@ -21,4 +21,29 @@ export class MemberShipQuery {
 
     }
 
+
+    public findMemberShipByMemberId = async (memberId: number) => {
+
+        return await MemberShip.findOne({ where: { memberId } });
+
+    }
+
+    public findMemberShipByOwnerId = async (ownerId: number) => {
+
+        return await MemberShip.findOne({ where: { ownerId } });
+
+    }
+
+    public findMemberShipByUserId = async (userId: number) => {
+
+        const checkAsMember = await MemberShip.findOne({ where: { memberId: userId } });
+        const checkAsOwner = await MemberShip.findOne({ where: { ownerId: userId } });
+
+        if (!checkAsMember && !checkAsOwner) return false;
+
+        if (checkAsMember) return checkAsMember;
+        if (checkAsOwner) return checkAsOwner;
+
+    }
+
 }

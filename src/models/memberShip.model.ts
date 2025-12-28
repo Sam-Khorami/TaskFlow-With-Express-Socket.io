@@ -1,19 +1,9 @@
 import { Model, DataTypes, Optional, Sequelize } from 'sequelize';
-import { MemberShipModel } from '../types/index.type';
+import { MemberShipModel, MemberRoleMap } from '../types/index.type';
 
 interface MemberShipModelCreation extends Optional <MemberShipModel, "id" | "memberId" | "memberRole" | "ownerId" | "projectId"> {};
 
-export class MemberShip extends Model<MemberShipModel, MemberShipModelCreation> implements MemberShipModel {
-
-    public id!: number;
-    public projectId!: number;
-    public projectName!: string;
-    public ownerId!: number;
-    public ownerName!: string;
-    public memberId!: number;
-    public memberName!: string;
-    public memberRole!: 'owner' | 'member';
-
+export class MemberShip extends Model<MemberShipModel, MemberShipModelCreation> {
 
     public static initialize = (sequelize: Sequelize) => {
 
@@ -72,7 +62,7 @@ export class MemberShip extends Model<MemberShipModel, MemberShipModelCreation> 
 
             memberRole: {
 
-                type: DataTypes.STRING,
+                type: DataTypes.ENUM(...Object.values(MemberRoleMap)),
                 allowNull: false
 
             }

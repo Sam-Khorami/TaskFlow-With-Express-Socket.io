@@ -1,0 +1,41 @@
+import { Transaction } from 'sequelize';
+import { Task } from '../config/database';
+
+
+export class TaskQuery {
+
+    private static instance: TaskQuery | undefined;
+
+    public static getInstance = () => {
+
+        if (!TaskQuery.instance) TaskQuery.instance = new TaskQuery();
+        return TaskQuery.instance;
+
+    }
+
+    public findTaskByName = async (name: string) => {
+
+        return await Task.findOne({ where: { name } });
+
+    }
+
+    public findTaskByOwnerId = async (ownerId: number) => {
+
+        return await Task.findOne({ where: { ownerId } });
+
+    }
+
+    public findTaskByProjectId = async (projectId: number) => {
+
+        return await Task.findOne({ where: { projectId } });
+
+    }
+
+    public createTask = async (name: string, ownerId: number, projectId: number, transaction: Transaction) => {
+
+        return Task.create({ name, ownerId, projectId }, {transaction});
+
+    }
+
+
+}
