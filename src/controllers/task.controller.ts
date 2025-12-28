@@ -72,4 +72,24 @@ export class TaskController {
 
     }
 
+    public changeStatus = async(request: Request, response: Response) => {
+
+        try {
+
+            const { taskName, status } = request.body;
+            const result = await this.taskService.changeStatusService({ taskName, status });
+            
+            return response.status(result.status).json({ success: true, message: result.message }).end();
+
+        }
+
+        catch(error: any) {
+
+            console.log(error);
+            return response.status(error.status || 500).json({ success: false, message: error.message }).end();
+
+        }
+
+    }
+
 }

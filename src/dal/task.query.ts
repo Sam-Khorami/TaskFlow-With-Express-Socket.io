@@ -1,6 +1,6 @@
 import { Transaction } from 'sequelize';
 import { Task } from '../config/database';
-
+import { TaskStatus } from '../types/index.type';
 
 export class TaskQuery {
 
@@ -52,6 +52,12 @@ export class TaskQuery {
     public updateTaskByName = async (previousName: string, newName: string, transaction: Transaction) => {
 
         return await Task.update({ name: newName }, { where: { name: previousName }, transaction });
+
+    }
+
+    public updateTaskByNameForStatus = async (taskName: string, status: TaskStatus, transaction: Transaction) => {
+
+        return await Task.update({ status }, { where: { name: taskName }, transaction });
 
     }
 

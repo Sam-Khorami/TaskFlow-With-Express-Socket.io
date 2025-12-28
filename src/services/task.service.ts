@@ -1,7 +1,8 @@
 import { Transaction } from 'sequelize';
 import { Database } from '../config/database';
 import { TaskQuery } from '../dal/index.query';
-import { CreateTaskService, UpdateTaskService } from '../types/index.type';
+import { CreateTaskService, UpdateTaskService, ChangeStatusService } from '../types/index.type';
+import { response } from 'express';
 
 export class TaskService {
 
@@ -69,8 +70,28 @@ export class TaskService {
 
         });
 
+    }
 
+    public changeStatusService = async (params: ChangeStatusService) => {
+
+        return await this.database.sequelize.transaction(async (t: Transaction) => {
+
+            const { taskName, status } = params;
+            if (!taskName || !status) throw { status: 400, message: "The fields are requiered!" };
+
+            const statuses = ["todo", "in_progress", "done"];
+            if (!statuses.includes(status)) throw { status: 400, message: "The status is wrong!" };
+
+            const checkTask = await this.taskQuery.findTaskByName(taskName);
+            if (!checkTask) throw { status: 404, message: "Task Not Found!" };
+
+            await this.taskQuery.updateTaskByNameForStatus(taskName, status, t);
+
+            return { status: 200, message: "The status updated successfully!" };
+
+        });
 
     }
+
 
 }

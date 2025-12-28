@@ -1,4 +1,5 @@
 import { Request } from 'express';
+import { TaskStatus } from './models.type'
 
 export interface SignUpService {
     username: string,
@@ -57,4 +58,9 @@ export interface CreateTaskService {
 export interface UpdateTaskService {
     previousName: string,
     newName: string
+};
+
+export interface ChangeStatusService {
+    taskName: string,
+    status: TaskStatus
 };
