@@ -31,4 +31,25 @@ export class TaskController {
 
     }
 
+    public deleteTask = async (request: Request, response: Response) => {
+
+        try {
+
+            const { taskId } = request.params;
+            const id = parseInt(taskId!);
+            const result = await this.taskService.deleteTaskService(id);
+
+            return response.status(result.status).json({ success: true, message: result.message }).end();
+
+        }
+
+        catch(error: any) {
+
+            console.log(error);
+            return response.status(error.status).json({ success: false, message: error.message }).end();
+
+        }
+
+    }
+
 }

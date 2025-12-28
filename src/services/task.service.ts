@@ -36,4 +36,21 @@ export class TaskService {
 
     }
 
+    public deleteTaskService = async (taskId: number) => {
+
+        return await this.database.sequelize.transaction(async (t: Transaction) => {
+
+            if (!taskId) throw { status: 400, message: "The field is requiered!" };
+
+            const checkTask = await this.taskQuery.findTaskById(taskId);
+            if (!checkTask) throw { status: 404, message: "Task Not Found!" };
+
+            await this.taskQuery.deleteTaskById(taskId, t);
+
+            return { status: 201, message: "Task Deleted Successfully!" };
+
+        });
+
+    }
+
 }

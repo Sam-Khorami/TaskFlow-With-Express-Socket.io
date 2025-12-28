@@ -13,6 +13,12 @@ export class TaskQuery {
 
     }
 
+    public findTaskById = async (taskId: number) => {
+
+        return await Task.findByPk(taskId);
+
+    }
+
     public findTaskByName = async (name: string) => {
 
         return await Task.findOne({ where: { name } });
@@ -37,5 +43,10 @@ export class TaskQuery {
 
     }
 
+    public deleteTaskById = async (taskId: number, transaction: Transaction) => {
+
+        return await Task.destroy({ where: { id: taskId }, transaction });
+
+    }
 
 }
